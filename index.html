@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self' data:; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050918" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fantasy">
+<meta name="description" content="Sam’s fantasy crew: today, lineups, trades and the front office">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-180.png">
+<script src="js/ui/boot-guard.js?v=6994a3b7d1"></script>
+<link rel="stylesheet" href="css/tokens.css?v=3170bfd41e">
+<link rel="stylesheet" href="css/base.css?v=942e40418a">
+<link rel="stylesheet" href="css/components.css?v=e930296c0a">
+<link rel="stylesheet" href="css/places.css?v=ad46114d01">
+<script src="js/ui/theme-boot.js?v=692d64dc61"></script>
+<script type="module" src="js/app.js?v=f89bd45dcc"></script>
+<title>Claude Fantasy</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="app" class="shell">
+  <header class="topbar" role="banner">
+    <a class="brand" href="#today" aria-label="Claude Fantasy, go to Today">
+      <img class="brand-icon" src="icons/icon-180.png" alt="" width="28" height="28">
+      <span class="brand-name">Claude Fantasy</span>
+    </a>
+    <p class="fresh" data-fresh hidden><span class="fresh-dot" aria-hidden="true"></span><span class="fresh-t"></span></p>
+    <span data-check="icon"></span>
+    <a class="topbar-gear btn btn-quiet btn-icon" href="#settings" data-place-link="settings" aria-label="Settings"><span data-icon="settings"></span></a>
+  </header>
+  <nav id="nav" class="rail" aria-label="Places">
+    <a class="brand rail-brand" href="#today" aria-label="Claude Fantasy, go to Today">
+      <img class="brand-icon" src="icons/icon-180.png" alt="" width="32" height="32">
+      <span class="brand-name">Claude Fantasy</span>
+    </a>
+    <ul class="nav-list">
+      <li><a class="nav-item" href="#today" data-place-link="today"><span data-icon="today"></span><span class="nav-t">Today</span><span class="nav-badge" hidden></span><kbd class="nav-key" aria-hidden="true">⌘1</kbd></a></li>
+      <li><a class="nav-item" href="#team" data-place-link="team"><span data-icon="team"></span><span class="nav-t">Team</span><span class="nav-badge" hidden></span><kbd class="nav-key" aria-hidden="true">⌘2</kbd></a></li>
+      <li><a class="nav-item" href="#trades" data-place-link="trades"><span data-icon="trades"></span><span class="nav-t">Trades</span><span class="nav-badge" hidden></span><kbd class="nav-key" aria-hidden="true">⌘3</kbd></a></li>
+      <li><a class="nav-item" href="#office" data-place-link="office"><span data-icon="office"></span><span class="nav-t">Front office</span><span class="nav-badge" hidden></span><kbd class="nav-key" aria-hidden="true">⌘4</kbd></a></li>
+    </ul>
+    <div class="rail-foot">
+      <p class="fresh" data-fresh hidden><span class="fresh-dot" aria-hidden="true"></span><span class="fresh-t"></span></p>
+      <span data-check></span>
+      <a class="nav-item nav-gear" href="#settings" data-place-link="settings"><span data-icon="settings"></span><span class="nav-t">Settings</span><kbd class="nav-key" aria-hidden="true">⌘,</kbd></a>
+      <p class="rail-version" data-version></p>
+    </div>
+  </nav>
+  <div class="frame">
+    <div id="banners" class="banners" role="region" aria-label="Alerts" hidden></div>
+    <main id="main" tabindex="-1">
+      <div class="place boot" data-key="place-boot" aria-busy="true">
+        <p class="boot-t" role="status">Loading your crew…</p>
+        <div class="boot-cards" aria-hidden="true">
+          <div class="skel card"><div class="skel-bar skel-title"></div><div class="skel-bar boot-big"></div><div class="skel-bar"></div><div class="skel-bar boot-short"></div></div>
+          <div class="skel card"><div class="skel-bar skel-title"></div><div class="skel-bar boot-big"></div><div class="skel-bar"></div><div class="skel-bar boot-short"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="lock" hidden></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+<div id="layer" class="layer"></div>
+<noscript><p class="noscript">Claude Fantasy needs JavaScript turned on.</p></noscript>
+</body>
+</html>
