@@ -1,0 +1,188 @@
+/* Claude Fantasy v4: design tokens. The ONLY file with raw colours.
+
+   The look is "Stadium night" (Sam's pick, Fri Dec 11, 2026): deep navy night with floodlight glows, white primary
+   buttons, one electric colour per sport (football lime, hockey cyan), huge heavy tabular score numerals, hairline cards
+   with a sport-coloured top stripe. Light mode is a bright daytime stadium. Values come from web/preview/looks.html
+   ([data-look="stadium"]), mapped to the contract's semantic names; a few were nudged so every pair passes WCAG 2.2 AA.
+
+   Components (base.css, components.css, web/js/**) use these names only; another look is swapped in here and nowhere else.
+   Theme: follows the system (prefers-color-scheme) unless <html data-theme="light|dark"> says otherwise (web/js/ui/theme.js
+   sets it from Settings; web/js/ui/theme-boot.js before first paint). The dark values appear twice (system dark + forced
+   dark): keep them equal. tests/v4/web/web_files_test.py checks that, and checks every text and control pair for contrast. */
+
+:root{
+  /* ---------- type (rem, so it follows the system text size) ---------- */
+  --font-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --font-num:var(--font-display);
+  --font-label:var(--font-body);
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs-1:.75rem;      /* 12px: the floor (labels, tags, badges) */
+  --fs-2:.875rem;     /* 14px: secondary text */
+  --fs-3:1rem;        /* 16px: body */
+  --fs-4:1.125rem;    /* 18px: card titles */
+  --fs-5:1.375rem;    /* 22px: section heads */
+  --fs-6:2.5rem;      /* 40px: h1 on the phone */
+  --fs-7:3rem;        /* 48px: h1 on the Mac */
+  --fs-8:3.5rem;      /* 56px: scores */
+  --lh-tight:1.1;
+  --lh-body:1.45;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700; --fw-heavy:800;
+  --display-weight:800; --display-tracking:-.035em; --display-case:none;
+  --num-weight:800; --num-tracking:-.045em;
+  --label-size:var(--fs-1); --label-weight:700; --label-case:uppercase; --label-tracking:.14em; --label-variant:normal;
+  --brand-font:var(--font-display); --brand-weight:800; --brand-case:uppercase; --brand-tracking:.16em; --brand-size:.875rem;
+  --h1-size:var(--fs-7); --h1-size-phone:var(--fs-6);
+  --score-size:var(--fs-8); --score-size-phone:3.25rem; --score-fit:15cqi;   /* scores shrink with a narrow card */
+  --plan-size:1.5rem; --plan-style:normal;
+
+  /* ---------- spacing ---------- */
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4rem;
+  --card-pad-y:1.25rem; --card-pad-x:1.25rem; --grid-gap:1rem;
+
+  /* ---------- shape ---------- */
+  --radius-sm:8px; --radius-md:10px; --radius-lg:16px; --radius-pill:999px;
+  --radius-btn:8px; --radius-chip:999px;
+  --border-w:1px;
+  --card-border:1px solid var(--line);
+  --stripe-h:3px;          /* the sport-coloured top stripe on a card */
+  --bar-h:6px;             /* progress / win-chance bars */
+  --nav-line-h:3px;        /* the current place's marker */
+  --focus-w:3px; --focus-offset:2px;
+
+  /* ---------- sizes ---------- */
+  --target:2.25rem;         /* 36px controls on the Mac (well over the 24px floor) */
+  --target-touch:2.75rem;   /* 44px on the phone */
+  --rail-w:14rem;           /* the Mac side bar */
+  --rail-w-slim:5.75rem;    /* the side bar at medium widths */
+  --content-max:76rem;
+  --tabbar-h:3.75rem;
+  --sheet-max:40rem;
+
+  /* ---------- motion (0 under prefers-reduced-motion, below) ---------- */
+  --dur-fast:120ms; --dur-med:200ms; --dur-slow:320ms;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+
+  /* ---------- colour: light (default) = the daytime stadium ---------- */
+  color-scheme:light;
+  --theme-color:#eef2f9;
+  --bg:#eef2f9;
+  --bg-glow:rgba(255,255,255,.85);
+  --bg-image:radial-gradient(38% 46% at 12% -6%, var(--bg-glow), rgba(255,255,255,0) 72%), radial-gradient(38% 46% at 88% -6%, var(--bg-glow), rgba(255,255,255,0) 72%);
+  --surface:#ffffff;
+  --surface-2:#e8edf6;
+  --surface-3:#dbe2ef;
+  --text:#0a1330;
+  --text-muted:#4a5576;
+  --line:rgba(10,19,48,.12);      /* decorative hairlines only (never a control's edge) */
+  --line-strong:#6f7a99;          /* control edges: >= 3:1 on bg, surface and surface-2 */
+  --track:#dfe5f0;
+  --accent:#0a1330;               /* primary buttons: navy on day, white at night */
+  --accent-ink:#ffffff;
+  --accent-text:#1d4fe8;          /* links and accent words on surfaces */
+  --focus:#1f55ff;
+  --good:#0a7a43;
+  --warn:#8a5800;
+  --bad:#c01a33;
+  --info:#1d4fe8;
+  --tint-good:#e0f3e9;
+  --tint-warn:#fbf0d8;
+  --tint-bad:#fce6e9;
+  --tint-info:#e4eaff;
+  --sport-football:#457400;
+  --sport-hockey:#0070a3;
+  --overlay:rgba(10,19,48,.45);
+  --shadow-1:0 1px 2px rgba(10,19,48,.06),0 6px 20px rgba(10,19,48,.05);
+  --shadow-2:0 30px 70px rgba(10,19,48,.18),0 2px 8px rgba(10,19,48,.08);
+  --bar-bg:rgba(238,242,249,.94);   /* sticky bars over scrolling content (the phone's top and tab bars) */
+  --rail-bg:transparent;            /* the Mac side bar: the floodlights shine through it */
+  --nav-active-bg:rgba(10,19,48,.06);
+  --chip-bg:#ffffff;
+  --tab-bg:#ffffff;
+  --skeleton-a:#e4e9f2; --skeleton-b:#f2f5fa;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --theme-color:#050918;
+    --bg:#050918;
+    --bg-glow:rgba(120,150,255,.20);
+    --bg-image:radial-gradient(38% 46% at 12% -6%, var(--bg-glow), rgba(120,150,255,0) 72%), radial-gradient(38% 46% at 88% -6%, var(--bg-glow), rgba(120,150,255,0) 72%);
+    --surface:#0b1330;
+    --surface-2:#142047;
+    --surface-3:#1d2a57;
+    --text:#f3f6ff;
+    --text-muted:#a7b2d4;
+    --line:rgba(167,178,212,.16);
+    --line-strong:#7581aa;
+    --track:#1d2a57;
+    --accent:#f3f6ff;
+    --accent-ink:#050918;
+    --accent-text:#a9bcff;
+    --focus:#d4ff3a;
+    --good:#4fe3a0;
+    --warn:#ffcb47;
+    --bad:#ff7d8c;
+    --info:#a9bcff;
+    --tint-good:#0b2a2b;
+    --tint-warn:#2a2413;
+    --tint-bad:#2f1225;
+    --tint-info:#16224c;
+    --sport-football:#c9f53d;
+    --sport-hockey:#40d6ff;
+    --overlay:rgba(2,4,12,.68);
+    --shadow-1:0 1px 0 rgba(255,255,255,.04) inset;
+    --shadow-2:0 30px 80px rgba(0,0,0,.55);
+    --bar-bg:rgba(5,9,24,.93);
+    --rail-bg:transparent;
+    --nav-active-bg:rgba(167,178,212,.10);
+    --chip-bg:transparent;
+    --tab-bg:#0b1330;
+    --skeleton-a:#111b3d; --skeleton-b:#1a2756;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --theme-color:#050918;
+  --bg:#050918;
+  --bg-glow:rgba(120,150,255,.20);
+  --bg-image:radial-gradient(38% 46% at 12% -6%, var(--bg-glow), rgba(120,150,255,0) 72%), radial-gradient(38% 46% at 88% -6%, var(--bg-glow), rgba(120,150,255,0) 72%);
+  --surface:#0b1330;
+  --surface-2:#142047;
+  --surface-3:#1d2a57;
+  --text:#f3f6ff;
+  --text-muted:#a7b2d4;
+  --line:rgba(167,178,212,.16);
+  --line-strong:#7581aa;
+  --track:#1d2a57;
+  --accent:#f3f6ff;
+  --accent-ink:#050918;
+  --accent-text:#a9bcff;
+  --focus:#d4ff3a;
+  --good:#4fe3a0;
+  --warn:#ffcb47;
+  --bad:#ff7d8c;
+  --info:#a9bcff;
+  --tint-good:#0b2a2b;
+  --tint-warn:#2a2413;
+  --tint-bad:#2f1225;
+  --tint-info:#16224c;
+  --sport-football:#c9f53d;
+  --sport-hockey:#40d6ff;
+  --overlay:rgba(2,4,12,.68);
+  --shadow-1:0 1px 0 rgba(255,255,255,.04) inset;
+  --shadow-2:0 30px 80px rgba(0,0,0,.55);
+  --bar-bg:rgba(5,9,24,.93);
+  --rail-bg:transparent;
+  --nav-active-bg:rgba(167,178,212,.10);
+  --chip-bg:transparent;
+  --tab-bg:#0b1330;
+  --skeleton-a:#111b3d; --skeleton-b:#1a2756;
+}
+
+@media (prefers-reduced-motion:reduce){
+  :root{ --dur-fast:0ms; --dur-med:0ms; --dur-slow:0ms; }
+}
